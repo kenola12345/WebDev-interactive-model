@@ -33,6 +33,10 @@ Six stages: Web foundations, Modern frontend, Backend engineering, Advanced engi
 | `src/three/*` | Shared three.js helpers (camera fitting, labels, galaxy) |
 | `src/lib/store.js` | localStorage progress store |
 
+## Languages
+
+English and Japanese (EN / 日本語 switch in the header; defaults to your browser language). Japanese content lives in `src/data/ja/` (`tracks/<id>.js`, `frameworks.js`, `challenges.js`), keyed by the English ids, and falls back to English if something is missing. UI and lab strings use `t('English', '日本語')` from `src/lib/i18n.js`. Voice input and answer rating also switch to Japanese.
+
 ## Adding a concept
 
 ```js

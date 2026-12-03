@@ -143,3 +143,31 @@ pre.code { background: #080b14; border: 1px solid var(--line); border-radius: 12
 .explain__res { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .explain__model { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #0f2a22; border: 1px solid #1c4a3b; color: #cfe9df; }
 .btn.rec { border-color: var(--bad); color: var(--bad); }
+
+/* tappable key points + 3D captions */
+.points { list-style: none; padding: 0 !important; display: grid; gap: 8px; }
+.points li { margin: 0 !important; }
+.pt { all: unset; box-sizing: border-box; display: flex; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; line-height: 1.5; }
+.pt:focus-visible { outline: 2px solid var(--accent); }
+.pt.sel { background: #1b2650; border-color: var(--accent); }
+.pt__n { flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--line); display: grid; place-items: center; font-size: .78rem; font-weight: 700; }
+.pt.sel .pt__n { background: var(--accent); color: #0b0f1a; }
+.caption { margin-top: 10px; font-size: .95rem; }
+
+/* language switch */
+.langbtn { border: 1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 999px; padding: 6px 14px; min-height: 36px; font-weight: 600; font-size: .85rem; margin-left: 8px; }
+.brand { min-width: 0; }
+body:lang(ja) { font-family: system-ui, -apple-system, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', Meiryo, sans-serif; line-height: 1.75; }
+
+/* learn page: domain sections */
+.catsec { margin: 26px 0 8px; }
+.cathead { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; font-size: 1.25rem; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+.catcount { margin-left: auto; font-weight: 400; }
+
+/* deep-dive explanation */
+.points .pt { display: flex; gap: 10px; cursor: default; }
+.deep { margin-top: 18px; padding: 14px var(--gutter) 6px; border-left: 3px solid var(--accent); background: #121a33; border-radius: 0 12px 12px 0; }
+.deep__title { margin: 0 0 6px; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.deep h4 { margin: 14px 0 4px; font-size: 1.02rem; }
+.deep p { margin: 0 0 10px; line-height: 1.75; }
+.points { gap: 2px; } .points .pt { padding: 6px 0; }

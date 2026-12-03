@@ -3,6 +3,7 @@ import { useFrame } from '@react-three/fiber'
 import Label from '../three/Label'
 import * as THREE from 'three'
 import Stage from '../three/Stage'
+import { useT } from '../lib/i18n'
 
 const MAXQ = 6 // queue capacity per server before requests are dropped
 const POOL = 60
@@ -24,6 +25,7 @@ const makeSim = (n) => ({
 const serverPos = (i, n) => new THREE.Vector3((i - (n - 1) / 2) * 1.2, 0, -2.2)
 
 function Scene({ cfg, simRef, onStats }) {
+  const t = useT()
   const bars = useRef([])
   const dots = useRef([])
   const { n, rate, algo, dead } = cfg
@@ -107,12 +109,12 @@ function Scene({ cfg, simRef, onStats }) {
       <mesh position={CLIENT}>
         <sphereGeometry args={[0.35, 20, 20]} />
         <meshStandardMaterial color="#7c9cff" />
-        <Label text="Clients" position={[0, 0.7, 0]} height={0.3} />
+        <Label text={t('Clients', 'クライアント')} position={[0, 0.7, 0]} height={0.3} />
       </mesh>
       <mesh position={LB}>
         <boxGeometry args={[1.2, 0.4, 0.6]} />
         <meshStandardMaterial color="#f472b6" />
-        <Label text="Load balancer" position={[0, 0.6, 0]} height={0.3} />
+        <Label text={t('Load balancer', 'ロードバランサ')} position={[0, 0.6, 0]} height={0.3} />
       </mesh>
       {Array.from({ length: n }, (_, i) => {
         const p = serverPos(i, n)
@@ -122,7 +124,7 @@ function Scene({ cfg, simRef, onStats }) {
               <boxGeometry args={[0.9, 0.3, 0.9]} />
               <meshStandardMaterial color={dead && i === 0 && n > 1 ? '#444' : '#2a3558'} />
             </mesh>
-            <Label text={dead && i === 0 && n > 1 ? 'S1 ✖' : i === 0 ? 'S1 slow' : 'S' + (i + 1)} position={[0, 0.1, 0.8]} height={0.26} color="#cbd5f5" />
+            <Label text={dead && i === 0 && n > 1 ? 'S1 ✖' : i === 0 ? t('S1 slow', 'S1 低速') : 'S' + (i + 1)} position={[0, 0.1, 0.8]} height={0.26} color="#cbd5f5" />
           </group>
         )
       })}
@@ -147,6 +149,7 @@ function Scene({ cfg, simRef, onStats }) {
 }
 
 export default function LoadBalancer() {
+  const t = useT()
   const [n, setN] = useState(3)
   const [rate, setRate] = useState(4)
   const [algo, setAlgo] = useState('round')
@@ -171,28 +174,28 @@ export default function LoadBalancer() {
         <Scene cfg={cfg} simRef={simRef} onStats={setStats} />
       </Stage>
       <div className="controls">
-        <label>Servers: {n}<input type="range" min="1" max="6" value={n} onChange={(e) => setN(+e.target.value)} /></label>
-        <label>Traffic: {rate} req/s<input type="range" min="1" max="14" value={rate} onChange={(e) => setRate(+e.target.value)} /></label>
-        <label>Algorithm
+        <label>{t('Servers', 'サーバ数')}: {n}<input type="range" min="1" max="6" value={n} onChange={(e) => setN(+e.target.value)} /></label>
+        <label>{t('Traffic', 'トラフィック')}: {rate} req/s<input type="range" min="1" max="14" value={rate} onChange={(e) => setRate(+e.target.value)} /></label>
+        <label>{t('Algorithm', 'アルゴリズム')}
           <select value={algo} onChange={(e) => setAlgo(e.target.value)}>
-            <option value="round">Round robin</option>
-            <option value="random">Random</option>
-            <option value="least">Least connections</option>
+            <option value="round">{t('Round robin', 'ラウンドロビン')}</option>
+            <option value="random">{t('Random', 'ランダム')}</option>
+            <option value="least">{t('Least connections', '最小接続数')}</option>
           </select>
         </label>
         <label className="row" style={{ alignSelf: 'end' }}>
-          <input type="checkbox" checked={dead} onChange={(e) => setDead(e.target.checked)} /> Server 1 crashes (health check removes it)
+          <input type="checkbox" checked={dead} onChange={(e) => setDead(e.target.checked)} /> {t('Server 1 crashes (health check removes it)', 'サーバ 1 がダウン (ヘルスチェックで切り離し)')}
         </label>
       </div>
       <div className="card stat">
-        <div><b>{stats.served}</b>served</div>
-        <div><b style={{ color: dropPct > 5 ? 'var(--bad)' : 'inherit' }}>{stats.dropped}</b>dropped ({dropPct}%)</div>
-        <div><b>{capacity.toFixed(1)}</b>capacity req/s</div>
+        <div><b>{stats.served}</b>{t('served', '処理済み')}</div>
+        <div><b style={{ color: dropPct > 5 ? 'var(--bad)' : 'inherit' }}>{stats.dropped}</b>{t('dropped', '破棄')} ({dropPct}%)</div>
+        <div><b>{capacity.toFixed(1)}</b>{t('capacity req/s', '処理能力 req/s')}</div>
       </div>
       <div className="row" style={{ marginTop: 10 }}>
-        <button className="btn btn--ghost" onClick={() => reset()}>Reset counters</button>
+        <button className="btn btn--ghost" onClick={() => reset()}>{t('Reset counters', 'カウンタをリセット')}</button>
       </div>
-      <p className="hint">Bars show each server queue (green → red). Traffic above capacity gets dropped. Try least-connections: server 1 is slower, so round robin overloads it. This is the case for health checks, autoscaling and smarter algorithms.</p>
+      <p className="hint">{t('Bars show each server queue (green → red). Traffic above capacity gets dropped. Try least-connections: server 1 is slower, so round robin overloads it. This is the case for health checks, autoscaling and smarter algorithms.', 'バーは各サーバのキューを表します (緑 → 赤)。処理能力を超えたトラフィックは破棄されます。最小接続数を試してみましょう。サーバ 1 は低速なので、ラウンドロビンでは過負荷になります。ヘルスチェック、オートスケール、より賢いアルゴリズムが必要な理由です。')}</p>
     </>
   )
 }

@@ -3,11 +3,15 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import Label from './Label'
 import { TRACKS } from '../data'
 import Fit from './Fit'
+import { useLang } from '../lib/i18n'
 
 const SHORT = { web: 'Web', css: 'CSS', js: 'JavaScript', react: 'React', uiux: 'UI/UX', backend: 'Backend', data: 'Databases', distributed: 'Distributed', quality: 'Test & Security', sysdesign: 'System design', devops: 'Cloud & DevOps', eng: 'Eng. craft', cs: 'CS core' }
 
+const SHORT_JA = { web: 'Web基礎', css: 'CSS', js: 'JavaScript', react: 'React', uiux: 'UI/UX', backend: 'バックエンド', data: 'DB', distributed: '分散システム', quality: 'テスト/セキュリティ', sysdesign: 'システム設計', devops: 'クラウド', eng: '設計力', cs: 'CS基礎' }
+
 // Each curriculum stage is an orbit ring; each track is a planet on it. Tap one to open the track.
 function Planet({ track, radius, angle, speed }) {
+  const lang = useLang()
   const group = useRef()
   const mesh = useRef()
   const [hover, setHover] = useState(false)
@@ -30,7 +34,7 @@ function Planet({ track, radius, angle, speed }) {
           <sphereGeometry args={[0.27, 24, 24]} />
           <meshStandardMaterial color={track.color} emissive={track.color} emissiveIntensity={hover ? 0.9 : 0.35} roughness={0.4} />
         </mesh>
-        <Label text={`${track.icon} ${SHORT[track.id]}`} position={[0, -0.5, 0]} height={0.26} />
+        <Label text={`${track.icon} ${(lang === 'ja' ? SHORT_JA : SHORT)[track.id]}`} position={[0, -0.5, 0]} height={0.26} />
       </group>
     </group>
   )

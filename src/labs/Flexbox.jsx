@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { useT } from '../lib/i18n'
 
 const OPTS = {
   'flex-direction': ['row', 'row-reverse', 'column', 'column-reverse'],
@@ -8,6 +9,7 @@ const OPTS = {
 }
 
 export default function Flexbox() {
+  const t = useT()
   const [v, setV] = useState({ 'flex-direction': 'row', 'justify-content': 'flex-start', 'align-items': 'stretch', 'flex-wrap': 'nowrap' })
   const [gap, setGap] = useState(8)
   const [count, setCount] = useState(4)
@@ -29,14 +31,14 @@ export default function Flexbox() {
           </label>
         ))}
         <label>gap: {gap}px<input type="range" min="0" max="32" value={gap} onChange={(e) => setGap(+e.target.value)} /></label>
-        <label>items: {count}<input type="range" min="1" max="9" value={count} onChange={(e) => setCount(+e.target.value)} /></label>
+        <label>{t('items', 'アイテム数')}: {count}<input type="range" min="1" max="9" value={count} onChange={(e) => setCount(+e.target.value)} /></label>
       </div>
       <pre className="code"><code>{`.container {
   display: flex;
 ${Object.entries(v).map(([k, val]) => `  ${k}: ${val};`).join('\n')}
   gap: ${gap}px;
 }`}</code></pre>
-      <p className="hint">Main axis = flex-direction. justify-content works along it, align-items across it. Switch to column and see them swap roles.</p>
+      <p className="hint">{t('Main axis = flex-direction. justify-content works along it, align-items across it. Switch to column and see them swap roles.', '主軸は flex-direction で決まります。justify-content は主軸方向、align-items は交差軸方向に働きます。column に切り替えると役割が入れ替わるのを確認できます。')}</p>
     </>
   )
 }

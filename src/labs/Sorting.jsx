@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useFrame } from '@react-three/fiber'
 import Stage from '../three/Stage'
+import { useT } from '../lib/i18n'
 
 const N = 24
 const swap = (a, i, j) => { const t = a[i]; a[i] = a[j]; a[j] = t }
@@ -47,10 +48,10 @@ function* quick(a, lo = 0, hi = a.length - 1) {
 }
 
 const ALGOS = {
-  bubble: { fn: bubble, name: 'Bubble sort', big: 'O(n²)', note: 'Swaps neighbours repeatedly. Simple, slow.' },
-  insertion: { fn: insertion, name: 'Insertion sort', big: 'O(n²), O(n) if nearly sorted', note: 'Great for small or nearly-sorted data.' },
-  selection: { fn: selection, name: 'Selection sort', big: 'O(n²)', note: 'Few swaps, but always scans everything.' },
-  quick: { fn: quick, name: 'Quick sort', big: 'O(n log n) avg, O(n²) worst', note: 'Partitions around a pivot, in place.' },
+  bubble: { fn: bubble, name: 'Bubble sort', nameJa: 'バブルソート', big: 'O(n²)', note: 'Swaps neighbours repeatedly. Simple, slow.', noteJa: '隣り合う要素を繰り返し入れ替えます。単純ですが遅いです。' },
+  insertion: { fn: insertion, name: 'Insertion sort', nameJa: '挿入ソート', big: 'O(n²), O(n) if nearly sorted', bigJa: 'O(n²)、ほぼ整列済みなら O(n)', note: 'Great for small or nearly-sorted data.', noteJa: '小さなデータやほぼ整列済みのデータに向いています。' },
+  selection: { fn: selection, name: 'Selection sort', nameJa: '選択ソート', big: 'O(n²)', note: 'Few swaps, but always scans everything.', noteJa: '入れ替えは少ないですが、毎回全体を走査します。' },
+  quick: { fn: quick, name: 'Quick sort', nameJa: 'クイックソート', big: 'O(n log n) avg, O(n²) worst', bigJa: '平均 O(n log n)、最悪 O(n²)', note: 'Partitions around a pivot, in place.', noteJa: 'ピボットを基準にその場で分割します。' },
 }
 
 const shuffled = () => {
@@ -103,6 +104,7 @@ function Bars({ sim, speed }) {
 }
 
 export default function Sorting() {
+  const t = useT()
   const [algo, setAlgo] = useState('quick')
   const [speed, setSpeed] = useState(25)
   const [counts, setCounts] = useState({ cmps: 0, swaps: 0, done: false })
@@ -129,22 +131,22 @@ export default function Sorting() {
         <Bars sim={sim} speed={speed} />
       </Stage>
       <div className="controls">
-        <label>Algorithm
+        <label>{t('Algorithm', 'アルゴリズム')}
           <select value={algo} onChange={(e) => setAlgo(e.target.value)}>
-            {Object.entries(ALGOS).map(([k, v]) => <option key={k} value={k}>{v.name}</option>)}
+            {Object.entries(ALGOS).map(([k, v]) => <option key={k} value={k}>{t(v.name, v.nameJa)}</option>)}
           </select>
         </label>
-        <label>Speed: {speed} steps/s<input type="range" min="2" max="120" value={speed} onChange={(e) => setSpeed(+e.target.value)} /></label>
+        <label>{t('Speed', '速度')}: {speed} {t('steps/s', 'ステップ/秒')}<input type="range" min="2" max="120" value={speed} onChange={(e) => setSpeed(+e.target.value)} /></label>
       </div>
       <div className="row">
-        <button className="btn" onClick={() => start(algo, true)}>Shuffle and run</button>
+        <button className="btn" onClick={() => start(algo, true)}>{t('Shuffle and run', 'シャッフルして実行')}</button>
       </div>
       <div className="card stat" style={{ marginTop: 12 }}>
-        <div><b>{counts.cmps}</b>comparisons</div>
-        <div><b>{counts.swaps}</b>swaps</div>
-        <div><b>{counts.done ? 'Done' : 'Running'}</b>status</div>
+        <div><b>{counts.cmps}</b>{t('comparisons', '比較回数')}</div>
+        <div><b>{counts.swaps}</b>{t('swaps', '入れ替え回数')}</div>
+        <div><b>{counts.done ? t('Done', '完了') : t('Running', '実行中')}</b>{t('status', '状態')}</div>
       </div>
-      <p className="hint"><b>{a.name}</b>: {a.big}. {a.note} Yellow = comparing, red = swapping.</p>
+      <p className="hint"><b>{t(a.name, a.nameJa)}</b>: {t(a.big, a.bigJa ?? a.big)}. {t(a.note, a.noteJa)} {t('Yellow = comparing, red = swapping.', '黄 = 比較中、赤 = 入れ替え中。')}</p>
     </>
   )
 }
