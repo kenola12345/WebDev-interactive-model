@@ -135,3 +135,11 @@ pre.code { background: #080b14; border: 1px solid var(--line); border-radius: 12
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* explain-it box */
+.explain { margin-bottom: 14px; }
+.explain h3 { margin-bottom: 10px; }
+.explain__ta { width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--bg2); color: var(--fg); font: inherit; font-size: 16px; resize: vertical; margin-bottom: 10px; }
+.explain__res { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.explain__model { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: #0f2a22; border: 1px solid #1c4a3b; color: #cfe9df; }
+.btn.rec { border-color: var(--bad); color: var(--bad); }

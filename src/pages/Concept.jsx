@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { conceptById, CONCEPTS, trackById, levelOf, LABS } from '../data'
 import { actions, useProgress } from '../lib/store'
+import ExplainBox from '../components/ExplainBox'
 
 // One concept, laid out along the five learning dimensions.
 export default function Concept({ id }) {
@@ -86,9 +87,9 @@ export default function Concept({ id }) {
 
       <section className="sec">
         <h2>⑤ Explain (interview)</h2>
-        <p className="mini">Answer out loud first, then reveal the model answer.</p>
-        {c.qa.map(([q, a]) => (
-          <details className="qa" key={q}><summary>{q}</summary><div>{a}</div></details>
+        <p className="mini">Answer in your own words, typed or spoken. You get a rating, then the model answer.</p>
+        {c.qa.map(([q, a], n) => (
+          <ExplainBox key={c.id + n} id={`${c.id}:${n}`} q={q} model={a} />
         ))}
       </section>
 
